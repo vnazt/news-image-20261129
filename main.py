@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Entrypoint: render the front page and write it to the output directory.
 
-The image is drawn by frontpage29.py ("The World in One Day") at run time
-and then copied to /output/entry.png. If rendering is unavailable in the
-run environment (no PIL/fonts, or a read-only repo dir), it falls back to a
-byte-for-byte copy of the pre-drawn entry.png shipped in this repo. Either
-path is deterministic: two runs write identical bytes. No network.
+The image is drawn by frontpage29_v2.py ("The World in One Day" v2) at run
+time and then copied to /output/entry.png. If rendering is unavailable in
+the run environment (no PIL/fonts, or a read-only repo dir), it falls back
+to a byte-for-byte copy of the pre-drawn entry.png shipped in this repo.
+Either path is deterministic: two runs write identical bytes. No network.
 """
 
 import os
@@ -22,8 +22,8 @@ def main():
     src = os.path.join(HERE, "entry.png")
     try:
         sys.path.insert(0, HERE)
-        import frontpage29
-        frontpage29.main()
+        import frontpage29_v2
+        frontpage29_v2.main()
     except Exception:
         pass
     shutil.copyfile(src, out_path)
